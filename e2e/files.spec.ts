@@ -150,7 +150,7 @@ test("an actor started from the tree's menu, on a folder or a file, in that fold
   await expect(box.locator(".ed-start-h")).toHaveText(["Claude Code"]); // each harness that runs here, the first picked
   await expect(box.locator(".ed-start-h.on")).toHaveText("Claude Code");
   await expect(box.locator("textarea")).toHaveValue(`${plot}\n\n`);
-  await box.locator("textarea").press("End");
+  await box.locator("textarea").press("ControlOrMeta+End"); // the text's end on every system (Linux Firefox: End after a last empty line goes up a line)
   await box.locator("textarea").pressSequentially("Add a title to the plot");
   await box.locator("textarea").press("Enter");
   await expect(box).toHaveCount(0);
