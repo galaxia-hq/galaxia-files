@@ -1,4 +1,4 @@
-// The Files app (its panel galaxia_app.fileedit's, edited plain: plain.js) and what it shows of the actors' changes
+// The Files app (its panel galaxia-fileedit's, edited plain: plain.js) and what it shows of the actors' changes
 // (recent.js): opened alone, never with an agent, no mode and no build; a file asked for opened in it and saved; a file
 // typed in and saved whole, a change on disk read again when nothing is unsaved and asked about when something is
 // (Reload / Keep mine); the lines an actor changed in the window, marked with its avatar, which opens it; the window

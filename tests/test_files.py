@@ -1,8 +1,8 @@
 """The Files app (app.toml, backend.py): what it is -- its one tool, the files it takes, the Editor's instances it takes
 over (`replaces`, which Galaxia's own tests check on its test apps) -- and a file open plain through a real dashboard:
 read with its version, saved whole, not over a change made on disk since; a folder said to be one; files_open showing
-a file or a folder; the listing's writers asked for the window the panel asks. Its file editing is galaxia_app.fileedit's,
-which Galaxia's own tests cover (its tests/test_dashboard_editor*.py, on a test app of its own).
+a file or a folder; the listing's writers asked for the window the panel asks. Its file editing is galaxia-fileedit's,
+which that library's own tests cover (on a test app of its own).
 
 Run as the app's own repository runs them, from its folder, with Galaxia installed (its backend imported by its
 package's name, galaxia_files): `python -m unittest discover -s tests`."""
