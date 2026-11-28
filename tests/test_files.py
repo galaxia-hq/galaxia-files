@@ -1,5 +1,5 @@
 """The Files app (app.toml, backend.py): what it is -- its one tool, the files it takes, the Editor's instances it takes
-over (`replaces`, which Galaxia's own tests check on its test apps) -- and a file open plain through a real dashboard:
+over (`replaces`, which Galaxia's own tests check on its test apps) -- and a file open plain through a real platform:
 read with its version, saved whole, not over a change made on disk since; a folder said to be one; files_open showing
 a file or a folder; the listing's writers asked for the window the panel asks. Its file editing is galaxia-fileedit's,
 which that library's own tests cover (on a test app of its own).
@@ -13,7 +13,7 @@ import time
 import unittest
 import urllib.parse
 
-from application_layer.testing import Dashboard, HomeBase  # Galaxia's (and its galaxia_app) first
+from application_layer.testing import Platform, HomeBase  # Galaxia's (and its galaxia_app) first
 from galaxia_app import links
 from galaxia_app.manifest import ManifestError, load, parse
 from galaxia_app.testing import FakeGalaxia
@@ -98,7 +98,7 @@ class BackendTest(unittest.TestCase):
 
 
 class PlainTest(HomeBase):
-    """A file open plain in the Files app, through a dashboard with it installed: read with its version (edit/text),
+    """A file open plain in the Files app, through a platform with it installed: read with its version (edit/text),
     saved whole (edit/put) -- refused, 409, over a change made on disk since, unless forced -- and a folder said to be
     one (edit/about)."""
 
@@ -108,7 +108,7 @@ class PlainTest(HomeBase):
         self.file = os.path.join(self.root, "notes.md")
         with open(self.file, "w") as fh:
             fh.write("one\ntwo\n")
-        self.d = Dashboard(apps=[APP]).within(self)
+        self.d = Platform(apps=[APP]).within(self)
         self.inst = self.d.open("files", "g", self.root)
 
     def at(self, path, method="GET", body=None):
@@ -156,8 +156,8 @@ class PlainTest(HomeBase):
         self.assertEqual((status, got["kind"], got["real"]), (200, "folder", src))
         self.assertEqual(self.at(f"edit/about?path={urllib.parse.quote(self.file)}&root=/")[1]["kind"], "text")
 
-    def test_its_agents_tool_is_called_through_the_dashboard(self):
-        """files_open through the dashboard, as an agent's call reaches it: with no panel open, said so."""
+    def test_its_agents_tool_is_called_through_the_platform(self):
+        """files_open through the platform, as an agent's call reaches it: with no panel open, said so."""
         got = self.d.post("/api/apps/call", {"app": "files", "gatherer": "g", "instance": self.inst.id, "tool": "open",
                                              "args": {"path": self.file, "line": 2}})
         self.assertTrue(got["isError"])

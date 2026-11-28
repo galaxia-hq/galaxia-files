@@ -18,7 +18,7 @@ on_task = "folder"
 mark = "mark.svg"
 replaces = ["editor"]
 galaxia = "1.2"
-instructions = """The user has a Files app in the dashboard: it shows a folder's files, and which actors changed which files
+instructions = """The user has a Files app in the platform: it shows a folder's files, and which actors changed which files
 lately and where. Edit files with your own tools, as always: the user sees your changes there. files_open shows the user a
 file, at a line, or a folder, in their Files app: to point them at something."""
 
