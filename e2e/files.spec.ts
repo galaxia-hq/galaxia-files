@@ -8,7 +8,15 @@ import path from "node:path";
 import type { Page } from "@playwright/test";
 import { closePanel, expect, holdCalls, test } from "./galaxia/test";
 import { CLAUDE, CODEX, GATHERER, NOW, openActor } from "./galaxia/home";
-import { filesPane as editorPane, filesPanel as editorPanel, openFile, project, raise } from "./files-home";
+import {
+  filesPane as editorPane,
+  filesPanel as editorPanel,
+  list,
+  listMenus,
+  openFile,
+  project,
+  raise,
+} from "./files-home";
 
 type Agent = { channel: string; name?: { text?: string } | null; last_user_message?: string };
 type Home = { gatherers: { name: string; agents: Agent[] }[] };
@@ -124,7 +132,9 @@ test("an actor's lines marked in the file with its avatar, which opens it; the w
   await expect(panel.locator(".cm-line.ed-recent")).toHaveCount(1);
   // its avatar pressed, last: that actor opened, as its row in the list opens it (its task, the panel gone with it)
   await panel.locator(".ed-recent-av").click();
-  await expect(page.locator("#agents .agent:has(> .a-main[aria-current=true])", { hasText: CODEX })).toHaveCount(1);
+  await expect(
+    (await list(page)).locator("#agents .agent:has(> .a-main[aria-current=true])", { hasText: CODEX }),
+  ).toHaveCount(1);
 });
 
 test("an actor started from the tree's menu, on a folder or a file, in that folder with what the reader wrote", async ({
@@ -177,10 +187,10 @@ test("a Files app: opened alone, never with an agent, its files edited plain -- 
 }) => {
   const { plot } = project();
   await openActor(page, CLAUDE);
-  const row = page.locator("#agents .gatherer-row").first();
+  const row = (await list(page)).locator("#agents .gatherer-row").first();
   await row.hover();
   await row.locator("button.new-more").click();
-  const menu = page.locator(".row-menu[role=menu]");
+  const menu = (await listMenus(page)).locator(".row-menu[role=menu]");
   await expect(menu.getByText("Files", { exact: true })).toHaveCount(1); // alone
   await expect(menu.getByText("Files…", { exact: true })).toHaveCount(0);
   await page.keyboard.press("Escape");

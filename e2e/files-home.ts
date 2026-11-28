@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import type { Page } from "@playwright/test";
+import type { FrameLocator, Page } from "@playwright/test";
 import { appFrame, expect } from "./galaxia/test";
 
 export const filesPane = (page: Page) => page.locator("#top-row > .app-pane[data-app=files]");
@@ -75,4 +75,17 @@ export async function raise(page: Page, kind: string, data: Record<string, unkno
     ([k, d]) => (window as unknown as Panel).editor.ui.intent(k as string, { data: d as object }),
     [kind, data],
   );
+}
+
+const SIDEBAR = "#slot-side > .app-pane[data-app=sidebar] > iframe";
+/** The list of actors where Galaxia draws it: the Sidebar's frame, in the list's column -- or, a Galaxia from before it,
+ * the page itself. */
+export async function list(page: Page): Promise<Page | FrameLocator> {
+  return (await page.locator(SIDEBAR).count()) ? page.frameLocator(SIDEBAR) : page;
+}
+/** Where the list's menus open: the Sidebar's popup (its page, once placed), or the page itself. */
+export async function listMenus(page: Page): Promise<Page | FrameLocator> {
+  return (await page.locator(SIDEBAR).count())
+    ? page.locator(".app-popup[data-app=sidebar]:not(.waiting):not(.placing):not(.grow)").frameLocator("iframe")
+    : page;
 }
