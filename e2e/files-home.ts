@@ -54,11 +54,7 @@ const folderOf = new WeakMap<Page, string>(); // the folder a Files app the page
  * on the file's folder: the test home's actors work in a folder that is not there (a link of theirs names none), so
  * the page's open of one is given the file's. */
 export async function openFile(page: Page, file: string) {
-  if (!folderOf.has(page))
-    await page.route("**/api/apps/open", async (route) => {
-      const b = route.request().postDataJSON() as { folder?: string | null };
-      await route.continue({ postData: JSON.stringify({ ...b, folder: b.folder || folderOf.get(page) }) });
-    });
+  if (!folderOf.has(page)) await opensAt(page, () => folderOf.get(page));
   folderOf.set(page, path.dirname(file));
   const link = await says(page, `said-${++links}`, `[${path.basename(file)}](ag://files/file${file})`);
   await link.click();
@@ -66,6 +62,23 @@ export async function openFile(page: Page, file: string) {
   await expect(filesPanel(page).locator(".ed-head .ed-path")).toContainText(path.basename(file));
   await expect(filesPanel(page).locator(".cm-content")).toHaveCount(1);
   await page.locator(`#said-${links}`).evaluate((n) => n.remove());
+}
+
+/** The page's opens of a Files app that name no folder given `folder()`'s: on the page's own connection (the system
+ * tier's apps.open: Galaxia's shipped opensAs) -- or, a Galaxia from before it ships one (galaxia/connection.ts), its
+ * POST /api/apps/open. */
+async function opensAt(page: Page, folder: () => string | undefined) {
+  const connection = await import("./galaxia/connection").catch(() => null);
+  if (connection)
+    return connection.opensAs(page, (args, go) => {
+      if (args.app !== "files" || args.folder) return false;
+      go.pass({ ...args, folder: folder() });
+      return true;
+    });
+  await page.route("**/api/apps/open", async (route) => {
+    const b = route.request().postDataJSON() as { folder?: string | null };
+    await route.continue({ postData: JSON.stringify({ ...b, folder: b.folder || folder() }) });
+  });
 }
 
 /** An intent raised from the Files panel, as a page's link raises it (galaxia.ui.intent): the app that takes it does. */
