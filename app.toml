@@ -38,7 +38,7 @@ name = "open"
 description = "Show the user a file in their Files app, at a line, or a folder: to point them at something."
 input_schema = { type = "object", properties = { path = { type = "string" }, line = { type = "integer" } }, required = ["path"] }
 
-# A file, from a link to it (application_layer/app_kit/links.py): shown at a line. `paths`: a file's path an agent writes in a reply with
+# A file, from a link to it (galaxia/sdk/galaxia_interface/links.py): shown at a line. `paths`: a file's path an agent writes in a reply with
 # no app named (`[a.py](src/a.py#L3)`) opens here too.
 [[links]]
 form = "file/<path...>"

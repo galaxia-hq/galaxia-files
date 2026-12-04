@@ -13,7 +13,7 @@ import time
 import unittest
 import urllib.parse
 
-from application_layer.testing import Platform, HomeBase  # Galaxia's (and its galaxia_app) first
+from galaxia.testing import Platform, HomeBase  # Galaxia's (and its galaxia_app) first
 from galaxia_app import links
 from galaxia_app.manifest import ManifestError, load, parse
 from galaxia_app.testing import FakeGalaxia
