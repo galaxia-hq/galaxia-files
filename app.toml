@@ -20,7 +20,7 @@ replaces = ["editor"]
 galaxia = "1.2"
 instructions = """The user has a Files app in the platform: it shows a folder's files, and which actors changed which files
 lately and where. Edit files with your own tools, as always: the user sees your changes there. files_open shows the user a
-file, at a line, or a folder, in their Files app: to point them at something."""
+file, at a line, or a folder, in their Files app. Relative paths start from your executor’s working directory."""
 
 [backend]
 command = ["python", "-m", "galaxia_files.backend"]
@@ -35,21 +35,21 @@ message_actors = true
 
 [[tools]]
 name = "open"
-description = "Show the user a file in their Files app, at a line, or a folder: to point them at something."
-input_schema = { type = "object", properties = { path = { type = "string" }, line = { type = "integer" } }, required = ["path"] }
+description = "Show the user a file or folder in Files. Paths are on your executor by default. To use a different machine, give its name and an absolute path there."
+input_schema = { type = "object", properties = { path = { type = "string" }, line = { type = "integer" }, machine = { type = "string", description = "The machine name, if different from the agent’s executor." } }, required = ["path"] }
 
 # A file, from a link to it (galaxia/sdk/galaxia_interface/links.py): shown at a line. `paths`: a file's path an agent writes in a reply with
 # no app named (`[a.py](src/a.py#L3)`) opens here too.
 [[links]]
 form = "file/<path...>"
 paths = true
-about = "A file: its absolute path after file/, as in `ag://files/file/Users/me/app/main.py`. Add #L<line> for a line."
+about = "A file: its absolute path after file/, as in `ag://files/file/Users/me/app/main.py`. Add #L<line> for a line. In Chat, the link follows the agent’s executor. Add ?machine=<name> before the line fragment to pin it to a machine."
 
 # A folder, from a link to it: shown in the tree, opened (a file's link to a folder, or a plain path to one, is shown
 # the same way: the panel asks what the path is).
 [[links]]
 form = "folder/<path...>"
-about = "A folder: its absolute path after folder/, as in `ag://files/folder/Users/me/app/src`."
+about = "A folder: its absolute path after folder/, as in `ag://files/folder/Users/me/app/src`. Add ?machine=<name> to pin it to a machine."
 
 # Any file shown, in a Files app open (else a new one, on its folder); an app taking its type, first.
 [[handles]]
